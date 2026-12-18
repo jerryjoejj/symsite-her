@@ -19,8 +19,11 @@ def main():
     for name,expected in scientific.items():
         if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=expected['sha256']:
             raise ValueError('Scientific input changed; review its provenance and input manifest: '+name)
+    supplementary={p.relative_to(ROOT).as_posix(): {'role':'supplementary_data'}
+                   for p in sorted((ROOT/'data/esi').glob('ESI_*')) if p.suffix in {'.csv','.xyz'}}
+    inventory={**supplementary,**scientific}
     tables=[]
-    for name in scientific:
+    for name in sorted(inventory):
         if name.endswith('.csv'):
             with (ROOT/name).open(newline='',encoding='utf-8-sig') as f:
                 reader=csv.reader(f);columns=next(reader);count=sum(1 for _ in reader)
@@ -33,7 +36,7 @@ def main():
         name=p.relative_to(ROOT).as_posix()
         if name in skip:continue
         rows.append(dict(path=name,bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),
-                         role=scientific.get(name,{}).get('role','code_or_documentation')))
+                         role=inventory.get(name,{}).get('role','code_or_documentation')))
     with (ROOT/'provenance/file_manifest.csv').open('w',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=['path','bytes','sha256','role'],lineterminator='\n');writer.writeheader();writer.writerows(rows)
     lines=[hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.relative_to(ROOT).as_posix()

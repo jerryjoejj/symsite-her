@@ -1,8 +1,14 @@
 # SymSite-HER
 
-Data, trained models and executable analyses for **Multimetallic Single-Atom Catalysts for Hydrogen Evolution: Symmetry-Guided Discovery and Cooperative Site Effects**, prepared for Nature Communications.
+SymSite-HER provides data, trained models and executable analyses for symmetry-guided screening of hydrogen adsorption on multimetallic single-atom models.
+
+## Supplementary data
+
+The [six supplementary data files](data/esi/) cover all-3d candidate rankings, available DFT results, cross-validation folds, remote-site exchange and Co–Cu–Fe–Zn geometries. The directory includes a guide to the tables and the four structures in the XYZ file.
 
 ## Reproduce the results
+
+The original reproduction workflow corresponds to the [archived manuscript snapshot](provenance/manuscript_snapshot.json). The supplementary data above are distributed separately from its inputs.
 
 Use Python 3.13 on Linux:
 
